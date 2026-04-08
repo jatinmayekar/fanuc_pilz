@@ -27,7 +27,7 @@ install(TARGETS fanuc_pilz_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
-install(DIRECTORY launch
+install(DIRECTORY launch config scripts
   DESTINATION share/${PROJECT_NAME}/
 )
 

@@ -26,6 +26,27 @@ colcon build --packages-select fanuc_pilz
 source install/setup.bash
 ```
 
+## Setup
+
+The Pilz industrial motion planner requires an apt package and two config files that aren't included in the stock `fanuc_driver`. Run the setup script to install them:
+
+```bash
+bash src/fanuc_pilz/scripts/setup.sh
+```
+
+This will:
+- Install `ros-humble-pilz-industrial-motion-planner`
+- Copy the required Pilz planner YAML configs into `fanuc_moveit_config/config/`
+
+Then rebuild:
+
+```bash
+colcon build --packages-select fanuc_moveit_config fanuc_pilz
+source install/setup.bash
+```
+
+> **Note:** Requires `fanuc_driver` v1.1.1 or later (the SRDFs must use `flange` as the tip link, not `tcp`).
+
 ## Usage
 
 Mock mode (no real robot):
